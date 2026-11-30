@@ -217,7 +217,7 @@ class LearnedKernelDriftTorch(BaseLearnedKernelDrift):
         )
         if self.device.type == 'cuda':
             mmd2, mmd2_permuted = mmd2.cpu(), mmd2_permuted.cpu()
-        p_val = (mmd2 <= mmd2_permuted).float().mean()
+        p_val = (1 + (mmd2 <= mmd2_permuted).sum()).float() / (len(mmd2_permuted) + 1)
 
         idx_threshold = int(self.p_val * len(mmd2_permuted))
         distance_threshold = torch.sort(mmd2_permuted, descending=True).values[idx_threshold]
