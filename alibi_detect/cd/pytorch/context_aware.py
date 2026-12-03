@@ -171,7 +171,7 @@ class ContextMMDDriftTorch(BaseContextMMDDrift):
         permuted_stats = torch.stack([self._cmmd(K, L, perm_bools, L_held=L_held)[0] for perm_bools in iters])
 
         # Compute p-value
-        p_val = (stat <= permuted_stats).float().mean()
+        p_val = (1 + (stat <= permuted_stats).sum()).float() / (len(permuted_stats) + 1)
         coupling = (coupling_xx.numpy(), coupling_yy.numpy(), coupling_xy.numpy())
 
         # compute distance threshold

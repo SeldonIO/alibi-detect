@@ -35,7 +35,7 @@ def permutation_test(x: np.ndarray, y: np.ndarray, metric: Callable, n_permutati
         dist_permutation = metric(x, y, **kwargs)
         dist_permutations[_] = dist_permutation
         k += dist <= dist_permutation
-    return k / n_permutations, dist, dist_permutations
+    return (1 + k) / (n_permutations + 1), dist, dist_permutations
 
 
 def fdr(p_val: np.ndarray, q_val: float) -> Tuple[int, Union[float, np.ndarray]]:

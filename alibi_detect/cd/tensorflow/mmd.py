@@ -124,7 +124,7 @@ class MMDDriftTF(BaseMMDDrift):
             [mmd2_from_kernel_matrix(kernel_mat, n, permute=True, zero_diag=False).numpy()
              for _ in range(self.n_permutations)]
         )
-        p_val = (mmd2 <= mmd2_permuted).mean()
+        p_val = (1 + (mmd2 <= mmd2_permuted).sum()) / (len(mmd2_permuted) + 1)
         # compute distance threshold
         idx_threshold = int(self.p_val * len(mmd2_permuted))
         distance_threshold = np.sort(mmd2_permuted)[::-1][idx_threshold]

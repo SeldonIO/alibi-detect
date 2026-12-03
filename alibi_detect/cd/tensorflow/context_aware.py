@@ -160,7 +160,7 @@ class ContextMMDDriftTF(BaseContextMMDDrift):
         permuted_stats = tf.stack([self._cmmd(K, L, perm_bools, L_held=L_held)[0] for perm_bools in iters])
 
         # Compute p-value
-        p_val = tf.reduce_mean(tf.cast(stat <= permuted_stats, float))
+        p_val = (1 + tf.reduce_sum(tf.cast(stat <= permuted_stats, float))) / (len(permuted_stats) + 1)
         coupling = (coupling_xx.numpy(), coupling_yy.numpy(), coupling_xy.numpy())
 
         # compute distance threshold

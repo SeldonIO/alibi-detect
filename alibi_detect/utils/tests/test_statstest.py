@@ -65,4 +65,5 @@ def test_permutation(permutation_params):
         assert p_val > .2
     elif mult > 1:
         assert p_val <= .2
-    assert np.where(dist_permutations >= dist)[0].shape[0] / n_permutations == p_val
+    k = np.where(dist_permutations >= dist)[0].shape[0]
+    assert (1 + k) / (n_permutations + 1) == p_val
