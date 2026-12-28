@@ -155,13 +155,13 @@ We use `sphinx` for building documentation. You can call `make build_docs` from 
 the docs will be built under `doc/_build/html`.
 
 ## CI
-All PRs triger a Github Actions build to run linting, type checking, tests, and build docs. The status of each 
+All PRs trigger a Github Actions build to run linting, type checking, tests, and build docs. The status of each 
 Github Action can be viewed on the [actions page](https://github.com/SeldonIO/alibi-detect/actions).
 
 ### Debugging via CI
 
 For various reasons, CI runs might occasionally fail. They can often be debugged locally, but sometimes it is helpful
-to debug them in the exact enviroment seen during CI. For this purpose, there is the facilty to ssh directly into
+to debug them in the exact environment seen during CI. For this purpose, there is the facilty to ssh directly into
 the CI Guthub Action runner.
 
 #### Instructions
