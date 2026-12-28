@@ -4,7 +4,7 @@
 
 <!--- BADGES: START --->
 
-[![Build Status](https://github.com/SeldonIO/alibi-detect/workflows/CI/badge.svg?branch=master)][#build-status]
+[![Build Status](https://github.com/SeldonIO/alibi-detect/workflows/CI/badge.svg?branch=master)][#build-status
 [![Documentation Status](https://readthedocs.org/projects/alibi-detect/badge/?version=latest)][#docs-package]
 [![codecov](https://codecov.io/gh/SeldonIO/alibi-detect/branch/master/graph/badge.svg)](https://codecov.io/gh/SeldonIO/alibi-detect)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/alibi-detect?logo=pypi&style=flat&color=blue)][#pypi-package]
@@ -104,7 +104,7 @@ The package, `alibi-detect` can be installed from:
 ### With conda
 
 To install from [conda-forge](https://conda-forge.org/) it is recommended to use [mamba](https://mamba.readthedocs.io/en/stable/), 
-which can be installed to the *base* conda enviroment with:
+which can be installed to the *base* conda environment with:
 
 ```bash
 conda install mamba -n base -c conda-forge
