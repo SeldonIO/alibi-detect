@@ -161,8 +161,8 @@ Github Action can be viewed on the [actions page](https://github.com/SeldonIO/al
 ### Debugging via CI
 
 For various reasons, CI runs might occasionally fail. They can often be debugged locally, but sometimes it is helpful
-to debug them in the exact environment seen during CI. For this purpose, there is the facilty to ssh directly into
-the CI Guthub Action runner.
+to debug them in the exact environment seen during CI. For this purpose, there is the facility to ssh directly into
+the CI GitHub Action runner.
 
 #### Instructions
 
